@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="Pages/js/navigation.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Registration - CDMS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .restaurant-auth-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 20px 40px;
+        }
+        
+        .restaurant-auth-container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px 40px;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .restaurant-auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .restaurant-auth-icon {
+            font-size: 60px;
+            color: #667eea;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        .restaurant-auth-header h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .restaurant-auth-header p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .restaurant-form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .restaurant-form-group label {
+            display: block;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .restaurant-form-group i {
+            position: absolute;
+            left: 15px;
+            top: 45px;
+            color: #667eea;
+            font-size: 16px;
+        }
+        
+        .restaurant-form-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e1e8ed;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        .restaurant-form-group input:focus {
+            border-color: #667eea;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+        
+        .restaurant-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        
+        .restaurant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .restaurant-btn:active {
+            transform: translateY(0);
+        }
+        
+        .restaurant-auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e1e8ed;
+        }
+        
+        .restaurant-auth-footer p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .restaurant-auth-footer a {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .restaurant-auth-footer a:hover {
+            color: #764ba2;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navbar-container"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>CDMS</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="campaigns.html" class="nav-link">Campaigns</a></li>
+                <li><a href="donate.html" class="nav-link">Donate</a></li>
+                <li><a href="restaurant_register.html" class="nav-link active">Restaurant</a></li>
+                <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="restaurant-auth-section">
+        <div class="restaurant-auth-container">
+            <div class="restaurant-auth-header">
+                <i class="fas fa-utensils restaurant-auth-icon"></i>
+                <h1>Restaurant Registration</h1>
+                <p>Join us in reducing food waste and helping communities</p>
+            </div>
+
+            <form id="restaurantRegisterForm">
+                <div class="restaurant-form-group">
+                    <label for="name">Restaurant Name</label>
+                    <i class="fas fa-store"></i>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="Enter your restaurant name" 
+                        required
+                    >
+                </div>
+
+                <div class="restaurant-form-group">
+                    <label for="email">Email Address</label>
+                    <i class="fas fa-envelope"></i>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="your.email@example.com" 
+                        required
+                    >
+                </div>
+
+                <div class="restaurant-form-group">
+                    <label for="password">Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Create a strong password" 
+                        required
+                    >
+                </div>
+
+                <div class="restaurant-form-group">
+                    <label for="address">Restaurant Address</label>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input 
+                        type="text" 
+                        id="address" 
+                        name="address" 
+                        placeholder="Full address with city" 
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="restaurant-btn">
+                    <i class="fas fa-user-plus"></i> Register Restaurant
+                </button>
+
+                <div class="restaurant-auth-footer">
+                    <p>Already have an account? <a href="restaurant_login.html">Sign in here</a></p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/restaurant_auth.js"></script>
+    <script src="../js/roleConfig.js"></script>
+    <script src="../js/navbarManager.js"></script>
+
+</body>
+</html>

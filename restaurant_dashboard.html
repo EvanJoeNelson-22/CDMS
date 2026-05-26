@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="Pages/js/navigation.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Dashboard - CDMS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+        
+        .dashboard-main {
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .dashboard-header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .card-header i {
+            font-size: 28px;
+            color: #667eea;
+            margin-right: 15px;
+        }
+        
+        .card-header h2 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .history-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .donation-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .donation-item:hover {
+            background: #e8eaf6;
+            transform: translateX(5px);
+        }
+        
+        .donation-details {
+            line-height: 1.8;
+        }
+        
+        .detail-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .detail-row i {
+            width: 20px;
+            color: #667eea;
+            margin-right: 10px;
+        }
+        
+        .status-offered { color: #f39c12; }
+        .status-accepted { color: #27ae60; }
+        .status-completed { color: #3498db; }
+        .status-declined { color: #e74c3c; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+        }
+        
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+        }
+        
+        .loading-spinner i {
+            font-size: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navbar-container"></div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>CDMS</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="restaurant_dashboard.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" id="logoutBtn" class="nav-link login-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <main class="dashboard-main">
+        <div class="dashboard-header">
+            <div class="dashboard-header-content">
+                <h1><i class="fas fa-utensils"></i> Restaurant Dashboard</h1>
+                <p>Manage your food donations and help reduce food waste</p>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <div class="dashboard-grid">
+                <!-- Food Donation Form Card -->
+                <div class="dashboard-card fade-in-left">
+                    <div class="card-header">
+                        <i class="fas fa-plus-circle"></i>
+                        <h2>Offer Food Donation</h2>
+                    </div>
+                    <form id="foodDonationForm">
+                        <div class="form-group">
+                            <label for="food_type">Type of Food</label>
+                            <input 
+                                type="text" 
+                                id="food_type" 
+                                name="food_type" 
+                                placeholder="e.g., Rice, Bread, Curry, Vegetables" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantity">Quantity (servings)</label>
+                            <input 
+                                type="number" 
+                                id="quantity" 
+                                name="quantity" 
+                                placeholder="Number of servings available" 
+                                min="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="expiry_time">Best Before (Date & Time)</label>
+                            <input 
+                                type="datetime-local" 
+                                id="expiry_time" 
+                                name="expiry_time" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pickup_location">Pickup Location</label>
+                            <input 
+                                type="text" 
+                                id="pickup_location" 
+                                name="pickup_location" 
+                                placeholder="Full pickup address" 
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organization_id">Select Charity Organization</label>
+                            <select id="organization_id" name="organization_id" required>
+                                <option value="" disabled selected>Choose an organization</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Offer Donation
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Donation History Card -->
+                <div class="dashboard-card fade-in-right">
+                    <div class="card-header">
+                        <i class="fas fa-history"></i>
+                        <h2>Donation History</h2>
+                    </div>
+                    <div id="donationHistory" class="history-container">
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner"></i>
+                            <p>Loading donation history...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/restaurant_dashboard.js"></script>
+    <script src="../js/roleConfig.js"></script>
+    <script src="../js/navbarManager.js"></script>
+
+</body>
+</html>

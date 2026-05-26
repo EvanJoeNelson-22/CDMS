@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="./js/navigation.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDMS - Charity Donation Management System</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navbar-container"></div>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>CDMS</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#campaigns" class="nav-link">Campaigns</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="pages/restaurant_register.html" class="nav-link">Restaurant</a></li>
+                <li><a href="pages/login.html" class="nav-link login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content fade-in-up">
+                <h1>Make a Difference Today</h1>
+                <p>Join thousands of donors in creating positive change through our secure and transparent donation platform.</p>
+                <div class="hero-buttons">
+                    <a href="pages/donate.html" class="btn btn-primary">Donate Now</a>
+                    <a href="#campaigns" class="btn btn-secondary">View Campaigns</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Why Choose CDMS?</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in-left">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure & Trusted</h3>
+                    <p>Your donations are protected with bank-level security and encryption.</p>
+                </div>
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Track Impact</h3>
+                    <p>Track your donations and see the impact in real-time with detailed reports.</p>
+                </div>
+                <div class="feature-card fade-in-right">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Community Driven</h3>
+                    <p>Join our community of volunteers and make hands-on impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaigns Section -->
+    <section id="campaigns" class="campaigns">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Active Campaigns</h2>
+            <div class="campaigns-grid">
+                <div class="campaign-card fade-in-left">
+                    <div class="campaign-image">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500" alt="Education">
+                    </div>
+                    <div class="campaign-content">
+                        <h3>Education for All</h3>
+                        <p>Help us provide quality education to children in remote villages.</p>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 75%;"></div>
+                            </div>
+                            <span class="progress-text">75% funded</span>
+                        </div>
+                        <a href="pages/campaigns.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="campaign-card fade-in-up">
+                    <div class="campaign-image">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500" alt="Healthcare">
+                    </div>
+                    <div class="campaign-content">
+                        <h3>Medical Aid</h3>
+                        <p>Support cancer patients with free medical treatment and care.</p>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 60%;"></div>
+                            </div>
+                            <span class="progress-text">60% funded</span>
+                        </div>
+                        <a href="pages/campaigns.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="campaign-card fade-in-right">
+                    <div class="campaign-image">
+                        <img src="https://images.unsplash.com/photo-1541599468348-e96984315921?w=500" alt="Water">
+                    </div>
+                    <div class="campaign-content">
+                        <h3>Clean Water</h3>
+                        <p>Provide clean drinking water to underserved communities.</p>
+                        <div class="campaign-progress">
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 45%;"></div>
+                            </div>
+                            <span class="progress-text">45% funded</span>
+                        </div>
+                        <a href="pages/campaigns.html" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text slide-in-left">
+                    <h2>About CDMS</h2>
+                    <p>The Charity Donation Management System is a comprehensive platform designed to streamline charitable donations, campaign management, and fund allocation.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transparent fund allocation</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real-time campaign tracking</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Automated receipt generation</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Volunteer coordination</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats slide-in-right">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="50000">0</div>
+                        <div class="stat-label">Lives Impacted</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="150">0</div>
+                        <div class="stat-label">Active Volunteers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="95">0</div>
+                        <div class="stat-label">% Transparency</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Get in Touch</h2>
+            <div class="contact-content fade-in-up">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@cdms.org</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+1 234 567 8900</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Charity Street, City, Country</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CDMS</h3>
+                    <p>Making a difference through charitable donations and community support.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#campaigns">Campaigns</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@cdms.org</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CDMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/roleConfig.js"></script>
+    <script src="./js/navbarManager.js"></script>
+</body>
+</html>

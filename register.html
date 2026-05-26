@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="Pages/js/navigation.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - CDMS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .register-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .register-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 650px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h1 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .register-header p {
+            color: var(--gray);
+        }
+
+        .demo-info {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .demo-info h4 {
+            color: #0c5460;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-info p {
+            color: #0c5460;
+            margin: 0;
+        }
+
+        .quick-fill {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-fill h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .quick-fill-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+
+        .quick-fill-btn {
+            padding: 0.75rem 0.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .quick-fill-btn:hover {
+            background: var(--dark-color);
+        }
+
+        .quick-fill-btn i {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-color);
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .password-strength {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .strength-weak { 
+            background: #ffebee; 
+            color: #c62828; 
+            border: 1px solid #ffcdd2;
+        }
+        .strength-medium { 
+            background: #fff3e0; 
+            color: #ef6c00; 
+            border: 1px solid #ffcc02;
+        }
+        .strength-strong { 
+            background: #e8f5e8; 
+            color: #2e7d32; 
+            border: 1px solid #c8e6c9;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-top: 3px;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .register-btn:hover:not(:disabled) {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        .register-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .register-footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .register-footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .register-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .register-card {
+                padding: 2rem;
+                margin: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-fill-buttons {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .quick-fill-buttons {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+            
+            .quick-fill-btn {
+                padding: 1rem 0.75rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <a href="../index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        Back to Home
+    </a>
+
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1>Join CDMS</h1>
+                <p>Create your account and start making a difference today</p>
+            </div>
+
+            <!-- Demo Information -->
+            <div class="demo-info">
+                <h4><i class="fas fa-info-circle"></i> Demo Mode</h4>
+                <p>This is a demonstration system. You can create a test account or use the quick fill buttons below for instant registration.</p>
+            </div>
+
+            <!-- Enhanced Quick Fill Options -->
+            <div class="quick-fill">
+                <h4>Quick Fill (For Demo)</h4>
+                <div class="quick-fill-buttons">
+                    <button type="button" class="quick-fill-btn" onclick="quickFill('donor')">
+                        <i class="fas fa-heart"></i>
+                        Donor
+                    </button>
+                    <button type="button" class="quick-fill-btn" onclick="quickFill('volunteer')">
+                        <i class="fas fa-hands-helping"></i>
+                        Volunteer
+                    </button>
+                    <button type="button" class="quick-fill-btn" onclick="quickFill('beneficiary')">
+                        <i class="fas fa-user-plus"></i>
+                        Beneficiary
+                    </button>
+                    <button type="button" class="quick-fill-btn" onclick="quickFill('manager')">
+                        <i class="fas fa-users"></i>
+                        Manager
+                    </button>
+                    <button type="button" class="quick-fill-btn" onclick="quickFill('admin')">
+                        <i class="fas fa-user-cog"></i>
+                        Admin
+                    </button>
+                </div>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number (optional)">
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required placeholder="Create a strong password">
+                        <div class="password-strength" id="passwordStrength"></div>
+                        <div class="error-message"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Confirm your password">
+                        <div class="error-message"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userType">Register as *</label>
+                    <select id="userType" name="userType" required>
+                        <option value="">Select user type</option>
+                        <option value="donor">Donor - Make charitable donations</option>
+                        <option value="volunteer">Volunteer - Help with campaigns and events</option>
+                        <option value="beneficiary">Beneficiary - Apply for assistance</option>
+                        <option value="manager">Manager - Campaign and volunteer coordination</option>
+                        <option value="admin">Admin - System administration and management</option>
+                    </select>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a> *</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">Subscribe to newsletter for campaign updates and charity news</label>
+                </div>
+
+                <button type="submit" class="register-btn" id="registerButton">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+
+            <div class="register-footer">
+                <p>Already have an account? <a href="login.html">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // ====== ENHANCED QUICK FILL FUNCTIONALITY ======
+        function quickFill(type) {
+            const sampleData = {
+                donor: {
+                    firstName: 'Raj',
+                    lastName: 'Patel',
+                    email: 'raj.patel@donor.com',
+                    phone: '+91 9876543210',
+                    password: 'DonorRaj2025',
+                    userType: 'donor'
+                },
+                volunteer: {
+                    firstName: 'Priya',
+                    lastName: 'Sharma',
+                    email: 'priya.sharma@volunteer.com',
+                    phone: '+91 9876543211',
+                    password: 'VolunteerPriya123',
+                    userType: 'volunteer'
+                },
+                beneficiary: {
+                    firstName: 'Amit',
+                    lastName: 'Kumar',
+                    email: 'amit.kumar@beneficiary.com',
+                    phone: '+91 9876543212',
+                    password: 'BeneficiaryAmit123',
+                    userType: 'beneficiary'
+                },
+                manager: {
+                    firstName: 'Deepak',
+                    lastName: 'Singh',
+                    email: 'deepak.manager@cdms.org',
+                    phone: '+91 9876543213',
+                    password: 'ManagerDeepak2025',
+                    userType: 'manager'
+                },
+                admin: {
+                    firstName: 'Sunita',
+                    lastName: 'Admin',
+                    email: 'sunita.admin@cdms.org',
+                    phone: '+91 9876543214',
+                    password: 'AdminSunita2025',
+                    userType: 'admin'
+                }
+            };
+
+            const data = sampleData[type];
+            if (data) {
+                document.getElementById('firstName').value = data.firstName;
+                document.getElementById('lastName').value = data.lastName;
+                document.getElementById('email').value = data.email;
+                document.getElementById('phone').value = data.phone;
+                document.getElementById('password').value = data.password;
+                document.getElementById('confirmPassword').value = data.password;
+                document.getElementById('userType').value = data.userType;
+                
+                // Trigger password strength check
+                document.getElementById('password').dispatchEvent(new Event('input'));
+                
+                auth.showNotification(`Form filled as ${type}! Review and submit.`, 'success');
+            }
+        }
+
+        // ====== FORM VALIDATION ======
+        function validateForm() {
+            let isValid = true;
+            const requiredFields = ['firstName', 'lastName', 'email', 'password', 'confirmPassword', 'userType'];
+            
+            // Clear previous errors
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+                const errorMsg = group.querySelector('.error-message');
+                if (errorMsg) errorMsg.style.display = 'none';
+            });
+            
+            // Validate required fields
+            requiredFields.forEach(fieldName => {
+                const field = document.getElementById(fieldName);
+                if (!field.value.trim()) {
+                    showFieldError(fieldName, 'This field is required');
+                    isValid = false;
+                }
+            });
+            
+            // Validate email format
+            const email = document.getElementById('email').value;
+            if (email && !isValidEmail(email)) {
+                showFieldError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Check if email already exists
+            if (email && auth.emailExists && auth.emailExists(email)) {
+                showFieldError('email', 'An account with this email already exists');
+                isValid = false;
+            }
+            
+            // Validate password strength
+            const password = document.getElementById('password').value;
+            if (password && !isValidPassword(password)) {
+                showFieldError('password', 'Password must be at least 8 characters with uppercase, lowercase, and number');
+                isValid = false;
+            }
+            
+            // Confirm password match
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            if (password && confirmPassword && password !== confirmPassword) {
+                showFieldError('confirmPassword', 'Passwords do not match');
+                isValid = false;
+            }
+            
+            // Terms agreement
+            const terms = document.getElementById('terms');
+            if (!terms.checked) {
+                auth.showNotification('Please agree to the Terms of Service and Privacy Policy', 'error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function showFieldError(fieldName, message) {
+            const field = document.getElementById(fieldName);
+            const formGroup = field.closest('.form-group');
+            const errorDiv = formGroup.querySelector('.error-message');
+            
+            formGroup.classList.add('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function isValidPassword(password) {
+            // At least 8 characters, 1 uppercase, 1 lowercase, 1 number
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[a-zA-Z\d@$!%*?&]{8,}$/;
+            return passwordRegex.test(password);
+        }
+
+        // ====== PASSWORD STRENGTH INDICATOR ======
+        document.getElementById('password').addEventListener('input', (e) => {
+            const password = e.target.value;
+            const strengthDiv = document.getElementById('passwordStrength');
+            
+            if (!password) {
+                strengthDiv.style.display = 'none';
+                return;
+            }
+            
+            let strength = 0;
+            let messages = [];
+            
+            const checks = [
+                { test: password.length >= 8, message: '8+ characters' },
+                { test: /[a-z]/.test(password), message: 'lowercase letter' },
+                { test: /[A-Z]/.test(password), message: 'uppercase letter' },
+                { test: /\d/.test(password), message: 'number' },
+                { test: /[!@#$%^&*(),.?":{}|<>]/.test(password), message: 'special character' }
+            ];
+            
+            checks.forEach(check => {
+                if (check.test) {
+                    strength++;
+                } else {
+                    messages.push(check.message);
+                }
+            });
+            
+            strengthDiv.style.display = 'block';
+            
+            if (strength < 3) {
+                strengthDiv.textContent = `⚠️ Weak password. Add: ${messages.join(', ')}`;
+                strengthDiv.className = 'password-strength strength-weak';
+            } else if (strength < 5) {
+                strengthDiv.textContent = '🔶 Medium strength password';
+                strengthDiv.className = 'password-strength strength-medium';
+            } else {
+                strengthDiv.textContent = '✅ Strong password!';
+                strengthDiv.className = 'password-strength strength-strong';
+            }
+        });
+
+        // ====== REAL-TIME EMAIL VALIDATION ======
+        document.getElementById('email').addEventListener('blur', (e) => {
+            const email = e.target.value;
+            if (email && auth.emailExists && auth.emailExists(email)) {
+                showFieldError('email', 'An account with this email already exists. Try logging in instead.');
+            }
+        });
+
+        // ====== CONFIRM PASSWORD VALIDATION ======
+        document.getElementById('confirmPassword').addEventListener('input', (e) => {
+            const password = document.getElementById('password').value;
+            const confirmPassword = e.target.value;
+            
+            if (confirmPassword && password !== confirmPassword) {
+                showFieldError('confirmPassword', 'Passwords do not match');
+            } else {
+                const formGroup = e.target.closest('.form-group');
+                formGroup.classList.remove('error');
+                formGroup.querySelector('.error-message').style.display = 'none';
+            }
+        });
+
+        // ====== FORM SUBMISSION ======
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            const formData = new FormData(e.target);
+            const userData = {
+                firstName: formData.get('firstName').trim(),
+                lastName: formData.get('lastName').trim(),
+                email: formData.get('email').toLowerCase().trim(),
+                phone: formData.get('phone').trim(),
+                password: formData.get('password'),
+                userType: formData.get('userType')
+            };
+            
+            const registerButton = document.getElementById('registerButton');
+            const originalContent = registerButton.innerHTML;
+            
+            // Show loading state
+            registerButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            registerButton.disabled = true;
+            
+            // Simulate API call delay
+            setTimeout(() => {
+                const result = auth.registerUser(userData);
+                
+                if (result.success) {
+                    auth.showNotification(result.message, 'success');
+                    
+                    // Redirect to login page after successful registration
+                    setTimeout(() => {
+                        window.location.href = 'login.html?registered=true&email=' + encodeURIComponent(userData.email);
+                    }, 2500);
+                    
+                } else {
+                    auth.showNotification(result.message, 'error');
+                    
+                    // Reset button
+                    registerButton.innerHTML = originalContent;
+                    registerButton.disabled = false;
+                    
+                    // Focus on first error field
+                    const firstError = document.querySelector('.form-group.error input, .form-group.error select');
+                    if (firstError) {
+                        firstError.focus();
+                    }
+                }
+            }, 2000);
+        });
+
+        // ====== AUTO-FOCUS FIRST FIELD ======
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('firstName').focus();
+        });
+
+        // ====== FORM RESET ON PAGE LOAD ======
+        window.addEventListener('load', () => {
+            document.getElementById('registerForm').reset();
+        });
+    </script>
+    <script src="../js/roleConfig.js"></script>
+    <script src="../js/navbarManager.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="Pages/js/navigation.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaigns - CDMS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .campaigns-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .filter-bar {
+            background: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .campaign-detail {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            margin-bottom: 2rem;
+        }
+
+        .campaign-detail:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .campaign-header {
+            padding: 2rem;
+            background: var(--light-gray);
+        }
+
+        .campaign-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .campaign-category {
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .campaign-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            color: var(--secondary-color);
+        }
+
+        .status-completed {
+            color: var(--gray);
+        }
+
+        .campaign-body {
+            padding: 2rem;
+        }
+
+        .campaign-description {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .campaign-progress {
+            margin-bottom: 2rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .campaign-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .organizer-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .organizer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .campaign-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .filter-buttons {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div id="navbar-container"></div> 
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-heart"></i>
+                <span>CDMS</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">Campaigns</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="login.html" class="nav-link login-btn">Login</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="campaigns-hero">
+        <div class="container">
+            <h1 class="fade-in-up">Active Campaigns</h1>
+            <p class="fade-in-up">Discover ongoing initiatives and make your contribution count</p>
+        </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <section class="filter-bar">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Campaigns</button>
+                <button class="filter-btn" data-filter="education">Education</button>
+                <button class="filter-btn" data-filter="health">Healthcare</button>
+                <button class="filter-btn" data-filter="environment">Environment</button>
+                <button class="filter-btn" data-filter="emergency">Emergency</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaigns List -->
+    <section style="padding: 0 0 80px;">
+        <div class="container">
+            <!-- Education Campaign -->
+            <div class="campaign-detail fade-in" data-category="education">
+                <div class="campaign-header">
+                    <div class="campaign-meta">
+                        <div class="campaign-category">Education</div>
+                        <div class="campaign-status status-active">
+                            <i class="fas fa-circle"></i>
+                            Active
+                        </div>
+                    </div>
+                    <h2>Build Schools in Rural Areas</h2>
+                </div>
+                <div class="campaign-body">
+                    <div class="campaign-description">
+                        <p>Help us provide quality education to children in remote villages by building modern school infrastructure. This campaign aims to construct 5 schools across different rural areas, complete with libraries, computer labs, and sports facilities.</p>
+                        <p><strong>Goal:</strong> Build 5 schools with modern facilities</p>
+                        <p><strong>Timeline:</strong> 12 months</p>
+                        <p><strong>Beneficiaries:</strong> 2,000+ children</p>
+                    </div>
+                    <div class="campaign-progress">
+                        <div class="progress-info">
+                            <span class="raised">₹3,75,000 raised</span>
+                            <span class="percentage">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-progress="75" style="width: 75%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray);">
+                            <span>₹1,25,000 remaining</span>
+                            <span>Goal: ₹5,00,000</span>
+                        </div>
+                    </div>
+                    <div class="campaign-actions">
+                        <div class="organizer-info">
+                            <div class="organizer-avatar">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Education Foundation</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Campaign Organizer</div>
+                            </div>
+                        </div>
+                        <a href="donate.html?campaign=education" class="btn btn-primary">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Campaign -->
+            <div class="campaign-detail fade-in" data-category="health">
+                <div class="campaign-header">
+                    <div class="campaign-meta">
+                        <div class="campaign-category" style="background: var(--secondary-color);">Healthcare</div>
+                        <div class="campaign-status status-active">
+                            <i class="fas fa-circle"></i>
+                            Active
+                        </div>
+                    </div>
+                    <h2>Medical Aid for Cancer Patients</h2>
+                </div>
+                <div class="campaign-body">
+                    <div class="campaign-description">
+                        <p>Support cancer patients with free medical treatment, chemotherapy, and post-treatment care. Our comprehensive program includes financial assistance for treatments, medicines, and rehabilitation services.</p>
+                        <p><strong>Goal:</strong> Support 100 cancer patients with complete treatment</p>
+                        <p><strong>Timeline:</strong> 18 months</p>
+                        <p><strong>Beneficiaries:</strong> 100 patients and their families</p>
+                    </div>
+                    <div class="campaign-progress">
+                        <div class="progress-info">
+                            <span class="raised">₹1,80,000 raised</span>
+                            <span class="percentage">60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-progress="60" style="width: 60%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray);">
+                            <span>₹1,20,000 remaining</span>
+                            <span>Goal: ₹3,00,000</span>
+                        </div>
+                    </div>
+                    <div class="campaign-actions">
+                        <div class="organizer-info">
+                            <div class="organizer-avatar" style="background: var(--secondary-color);">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Health Care Trust</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Medical NGO</div>
+                            </div>
+                        </div>
+                        <a href="donate.html?campaign=cancer" class="btn btn-primary">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environment Campaign -->
+            <div class="campaign-detail fade-in" data-category="environment">
+                <div class="campaign-header">
+                    <div class="campaign-meta">
+                        <div class="campaign-category" style="background: var(--secondary-color);">Environment</div>
+                        <div class="campaign-status status-active">
+                            <i class="fas fa-circle"></i>
+                            Active
+                        </div>
+                    </div>
+                    <h2>Clean Water Initiative</h2>
+                </div>
+                <div class="campaign-body">
+                    <div class="campaign-description">
+                        <p>Provide clean drinking water to underserved communities through water purification systems and well construction. This initiative focuses on sustainable water solutions for long-term impact.</p>
+                        <p><strong>Goal:</strong> Install 20 water purification systems</p>
+                        <p><strong>Timeline:</strong> 8 months</p>
+                        <p><strong>Beneficiaries:</strong> 5,000+ people</p>
+                    </div>
+                    <div class="campaign-progress">
+                        <div class="progress-info">
+                            <span class="raised">₹80,000 raised</span>
+                            <span class="percentage">40%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-progress="40" style="width: 40%;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray);">
+                            <span>₹1,20,000 remaining</span>
+                            <span>Goal: ₹2,00,000</span>
+                        </div>
+                    </div>
+                    <div class="campaign-actions">
+                        <div class="organizer-info">
+                            <div class="organizer-avatar" style="background: var(--secondary-color);">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Water Foundation</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Environmental NGO</div>
+                            </div>
+                        </div>
+                        <a href="donate.html?campaign=water" class="btn btn-primary">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Campaign -->
+            <div class="campaign-detail fade-in" data-category="emergency">
+                <div class="campaign-header">
+                    <div class="campaign-meta">
+                        <div class="campaign-category" style="background: var(--accent-color);">Emergency</div>
+                        <div class="campaign-status status-active">
+                            <i class="fas fa-circle"></i>
+                            Urgent
+                        </div>
+                    </div>
+                    <h2>Flood Relief Emergency Fund</h2>
+                </div>
+                <div class="campaign-body">
+                    <div class="campaign-description">
+                        <p><strong>URGENT:</strong> Recent floods have displaced thousands of families. We need immediate support to provide emergency shelter, food, clean water, and medical aid to affected communities.</p>
+                        <p><strong>Goal:</strong> Emergency relief for 500 families</p>
+                        <p><strong>Timeline:</strong> Immediate (30 days)</p>
+                        <p><strong>Beneficiaries:</strong> 2,500+ displaced persons</p>
+                    </div>
+                    <div class="campaign-progress">
+                        <div class="progress-info">
+                            <span class="raised">₹2,10,000 raised</span>
+                            <span class="percentage">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" data-progress="70" style="width: 70%; background: var(--accent-color);"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.9rem; color: var(--gray);">
+                            <span>₹90,000 remaining</span>
+                            <span>Goal: ₹3,00,000</span>
+                        </div>
+                    </div>
+                    <div class="campaign-actions">
+                        <div class="organizer-info">
+                            <div class="organizer-avatar" style="background: var(--accent-color);">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">Disaster Relief NGO</div>
+                                <div style="font-size: 0.9rem; color: var(--gray);">Emergency Response</div>
+                            </div>
+                        </div>
+                        <a href="donate.html?campaign=emergency" class="btn" style="background: var(--accent-color); color: white;">Donate Urgently</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-heart"></i>
+                        <span>CDMS</span>
+                    </div>
+                    <p>Making charity more accessible, transparent, and impactful.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="#">Campaigns</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#">info@cdms.org</a></li>
+                        <li><a href="#">+91 9876543210</a></li>
+                        <li><a href="#">Mumbai, India</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CDMS. All rights reserved. Developed by Evan Joe Nelson G B</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Filter campaigns
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.campaign-detail').forEach(campaign => {
+                    if (filter === 'all' || campaign.dataset.category === filter) {
+                        campaign.style.display = 'block';
+                    } else {
+                        campaign.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="../js/roleConfig.js"></script>
+    <script src="../js/navbarManager.js"></script>
+
+</body>
+</html>

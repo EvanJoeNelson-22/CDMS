@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="Pages/js/navigation.js"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CDMS</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f6fa;
+            color: var(--dark-color);
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR STYLES ===== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-header .nav-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .sidebar-header .nav-logo i {
+            color: #e74c3c;
+            font-size: 2rem;
+        }
+
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            margin: 0.25rem 0;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(52, 152, 219, 0.2), rgba(52, 152, 219, 0.1));
+            color: white;
+            border-left-color: #3498db;
+            transform: translateX(8px);
+        }
+
+        .nav-item i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        /* ===== MAIN CONTENT STYLES ===== */
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+            width: calc(100% - 280px);
+            min-height: 100vh;
+            background: #f5f6fa;
+        }
+
+        /* Dashboard Header */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 2rem 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            border: 1px solid #e8ecef;
+        }
+
+        .header-left h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-left p {
+            color: #7f8c8d;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            border: 1px solid #dee2e6;
+        }
+
+        .user-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+
+        .user-details h4 {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .user-details p {
+            font-size: 0.875rem;
+            color: #7f8c8d;
+            text-transform: capitalize;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            border: 1px solid #e8ecef;
+        }
+
+        .quick-actions h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(135deg, #2980b9, #1f5f8b);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+
+        .action-btn.secondary:hover {
+            background: linear-gradient(135deg, #229954, #1e8449);
+        }
+
+        .action-btn.warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .action-btn.warning:hover {
+            background: linear-gradient(135deg, #e67e22, #d68910);
+        }
+
+        .action-btn.info {
+            background: linear-gradient(135deg, #8e44ad, #7d3c98);
+        }
+
+        .action-btn.info:hover {
+            background: linear-gradient(135deg, #7d3c98, #6c3483);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e8ecef;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #3498db, #2980b9);
+            transition: width 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            width: 8px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card.success::before {
+            background: linear-gradient(180deg, #27ae60, #229954);
+        }
+
+        .stat-card.warning::before {
+            background: linear-gradient(180deg, #f39c12, #e67e22);
+        }
+
+        .stat-card.danger::before {
+            background: linear-gradient(180deg, #e74c3c, #c0392b);
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .stat-icon.primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .stat-icon.success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+        }
+
+        .stat-icon.warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .stat-icon.danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .stat-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .stat-content h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-content p {
+            color: #7f8c8d;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* Charts and Activity Section */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecef;
+        }
+
+        .chart-card h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chart-placeholder {
+            height: 350px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            border: 2px dashed #bdc3c7;
+            text-align: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .chart-placeholder i {
+            font-size: 4rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .chart-placeholder h4 {
+            font-size: 1.25rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .chart-placeholder p {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+        }
+
+        /* Recent Activity */
+        .recent-activity {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecef;
+            height: fit-content;
+        }
+
+        .recent-activity h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+
+        .activity-item:hover {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            transform: translateX(5px);
+            border-color: #3498db;
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .activity-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .activity-content h4 {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .activity-content p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .activity-time {
+            font-size: 0.8rem;
+            color: #95a5a6;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* System Status */
+        .system-status {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e8ecef;
+        }
+
+        .system-status h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+            position: relative;
+        }
+
+        .status-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-item.online {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #d5f4e6, #f8fff9);
+        }
+
+        .status-item.warning {
+            border-color: #f39c12;
+            background: linear-gradient(135deg, #fef5e7, #fffbf0);
+        }
+
+        .status-item.offline {
+            border-color: #e74c3c;
+            background: linear-gradient(135deg, #fadbd8, #fdf2f2);
+        }
+
+        .status-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-item.online .status-icon {
+            color: #27ae60;
+        }
+
+        .status-item.warning .status-icon {
+            color: #f39c12;
+        }
+
+        .status-item.offline .status-icon {
+            color: #e74c3c;
+        }
+
+        .status-item h4 {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .status-item p {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            font-size: 1.2rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .sidebar {
+                left: -280px;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 1rem;
+                padding-top: 5rem;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+                padding: 1.5rem;
+            }
+
+            .header-right {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .status-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 0.75rem;
+                padding-top: 5rem;
+            }
+
+            .stat-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .status-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Fade in animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-container"></div>
+    <body>
+        <script>
+            // Protect dashboard - check role IMMEDIATELY
+            (function () {
+                const user = localStorage.getItem('donorUser');
+                if (!user) {
+                    window.location.replace('login.html');
+                    return;
+                }
+
+                const userData = JSON.parse(user);
+                const role = (userData.userType || '').toLowerCase();
+
+                // Only admin and manager can access
+                if (role !== 'admin' && role !== 'manager') {
+                    localStorage.removeItem('donorUser');
+                    localStorage.removeItem('donorToken');
+                    window.location.replace('login.html');
+                }
+            })();
+        </script>
+
+        <!-- REST OF YOUR DASHBOARD HTML CONTINUES HERE -->
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="nav-logo">
+                        <i class="fas fa-heart"></i>
+                        <span>CDMS Admin</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="overview">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard Overview
+                    </a>
+                    <a href="#" class="nav-item" data-section="campaigns">
+                        <i class="fas fa-bullhorn"></i> Manage Campaigns
+                    </a>
+                    <a href="#" class="nav-item" data-section="donations">
+                        <i class="fas fa-hand-holding-heart"></i> Donations
+                    </a>
+                    <a href="#" class="nav-item" data-section="donors">
+                        <i class="fas fa-users"></i> Donor Management
+                    </a>
+                    <a href="#" class="nav-item" data-section="volunteers">
+                        <i class="fas fa-user-friends"></i> Volunteers
+                    </a>
+                    <a href="#" class="nav-item" data-section="analytics">
+                        <i class="fas fa-chart-bar"></i> Analytics & Reports
+                    </a>
+                    <a href="#" class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i> System Settings
+                    </a>
+                    <a href="#" class="nav-item" onclick="handleLogout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header fade-in">
+                    <div class="header-left">
+                        <h1 id="welcomeMessage">Welcome to CDMS Dashboard</h1>
+                        <p id="currentDateTime">Loading...</p>
+                    </div>
+                    <div class="header-right">
+                        <div class="user-info">
+                            <div class="user-avatar" id="userAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="user-details">
+                                <h4 id="userName">Loading...</h4>
+                                <p id="userRole">Role</p>
+                            </div>
+                        </div>
+                        <button class="logout-btn" onclick="handleLogout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions fade-in">
+                    <h3><i class="fas fa-rocket"></i> Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" onclick="showSection('campaigns')">
+                            <i class="fas fa-plus"></i>
+                            Create Campaign
+                        </button>
+                        <button class="action-btn secondary" onclick="showSection('donations')">
+                            <i class="fas fa-eye"></i>
+                            View Donations
+                        </button>
+                        <button class="action-btn warning" onclick="showSection('analytics')">
+                            <i class="fas fa-download"></i>
+                            Generate Report
+                        </button>
+                        <a href="../index.html" class="action-btn info" target="_blank">
+                            <i class="fas fa-globe"></i>
+                            View Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card fade-in">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="counter" data-target="850000">0</h3>
+                            <p>Total Donations (₹)</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card success fade-in">
+                        <div class="stat-icon success">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="counter" data-target="45">0</h3>
+                            <p>Active Campaigns</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-icon primary">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="counter" data-target="1250">0</h3>
+                            <p>Registered Donors</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card warning fade-in">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="counter" data-target="150">0</h3>
+                            <p>Active Volunteers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts and Activity Section -->
+                <div class="content-grid">
+                    <div class="chart-card fade-in">
+                        <h3><i class="fas fa-chart-line"></i> Donation Trends (Last 6 Months)</h3>
+                        <div class="chart-placeholder">
+                            <canvas id="donationTrendsChart" width="600" height="300"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity fade-in">
+                        <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon"
+                                    style="background: linear-gradient(135deg, #27ae60, #229954);">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>New donation received</h4>
+                                    <p>₹5,000 for Education Campaign</p>
+                                    <div class="activity-time">2 minutes ago</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon"
+                                    style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>New volunteer registered</h4>
+                                    <p>Priya Sharma joined the team</p>
+                                    <div class="activity-time">15 minutes ago</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon"
+                                    style="background: linear-gradient(135deg, #f39c12, #e67e22);">
+                                    <i class="fas fa-bullhorn"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Campaign milestone reached</h4>
+                                    <p>Health Campaign - 75% complete</p>
+                                    <div class="activity-time">1 hour ago</div>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon"
+                                    style="background: linear-gradient(135deg, #8e44ad, #7d3c98);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Monthly report generated</h4>
+                                    <p>January 2025 Analytics ready</p>
+                                    <div class="activity-time">3 hours ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="system-status fade-in">
+                    <h3><i class="fas fa-server"></i> System Status & Health</h3>
+                    <div class="status-grid">
+                        <div class="status-item online">
+                            <div class="status-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h4>Database</h4>
+                            <p>Online & Operational</p>
+                        </div>
+                        <div class="status-item online">
+                            <div class="status-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h4>Payment Gateway</h4>
+                            <p>Active & Secure</p>
+                        </div>
+                        <div class="status-item warning">
+                            <div class="status-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h4>Email Service</h4>
+                            <p>Delayed Processing</p>
+                        </div>
+                        <div class="status-item online">
+                            <div class="status-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4>Security</h4>
+                            <p>All Systems Secure</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Load Scripts -->
+        <script src="../js/main.js"></script>
+        <script src="../js/auth.js"></script>
+        <script>
+            // ====== AUTHENTICATION PROTECTION ======
+            document.addEventListener('DOMContentLoaded', () => {
+                // Check if user is logged in
+                if (!auth.isLoggedIn()) {
+                    auth.showNotification('Please log in to access the dashboard', 'warning');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                    return;
+                }
+
+                const user = auth.getCurrentUser();
+
+                // Check if user has admin or manager role
+                if (user.userType !== 'admin' && user.userType !== 'manager') {
+                    auth.showNotification('Access denied. Admin or Manager role required.', 'error');
+                    setTimeout(() => {
+                        window.location.href = '../index.html';
+                    }, 2000);
+                    return;
+                }
+
+                // Initialize dashboard for authenticated user
+                initializeDashboard(user);
+            });
+
+            // ====== DASHBOARD INITIALIZATION ======
+            function initializeDashboard(user) {
+                // Update user information
+                updateUserInfo(user);
+
+                // Start animations
+                setTimeout(() => {
+                    animateCounters();
+                }, 500);
+
+                // Update date and time
+                updateDateTime();
+                setInterval(updateDateTime, 1000);
+
+                // Initialize navigation
+                initializeNavigation();
+
+                // Add fade-in class to elements
+                document.querySelectorAll('.fade-in').forEach(element => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(20px)';
+                    element.style.transition = 'all 0.6s ease';
+                });
+
+                // Trigger animations
+                setTimeout(() => {
+                    document.querySelectorAll('.fade-in').forEach((element, index) => {
+                        setTimeout(() => {
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                        }, index * 100);
+                    });
+                }, 200);
+
+                console.log('Dashboard initialized for:', user.firstName, user.userType);
+            }
+
+            // ====== USER INFORMATION UPDATE ======
+            function updateUserInfo(user) {
+                // Update welcome message
+                document.getElementById('welcomeMessage').textContent = `Welcome back, ${user.firstName}!`;
+
+                // Update user avatar with first letter of name
+                const avatar = document.getElementById('userAvatar');
+                avatar.textContent = user.firstName.charAt(0).toUpperCase();
+
+                // Update user name and role
+                document.getElementById('userName').textContent = `${user.firstName} ${user.lastName}`;
+                document.getElementById('userRole').textContent = user.userType.charAt(0).toUpperCase() + user.userType.slice(1);
+            }
+
+            // ====== COUNTER ANIMATION ======
+            function animateCounters() {
+                const counters = document.querySelectorAll('.counter');
+
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const increment = target / 100;
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        if (current < target) {
+                            current += increment;
+                            counter.textContent = Math.floor(current).toLocaleString();
+                            setTimeout(updateCounter, 20);
+                        } else {
+                            counter.textContent = target.toLocaleString();
+                        }
+                    };
+
+                    updateCounter();
+                });
+            }
+
+            // ====== DATE AND TIME UPDATE ======
+            function updateDateTime() {
+                const now = new Date();
+                const options = {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                document.getElementById('currentDateTime').textContent = now.toLocaleDateString('en-IN', options);
+            }
+
+            // ====== NAVIGATION HANDLING ======
+            function initializeNavigation() {
+                document.querySelectorAll('.nav-item[data-section]').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+
+                        // Update active nav item
+                        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                        item.classList.add('active');
+
+                        // Show section
+                        const section = item.dataset.section;
+                        showSection(section);
+                    });
+                });
+            }
+
+            // ====== SECTION DISPLAY ======
+            function showSection(section) {
+                auth.showNotification(`Loading ${section} section...`, 'info');
+
+                switch (section) {
+                    case 'campaigns':
+                        console.log('Loading campaigns management');
+                        break;
+                    case 'donations':
+                        console.log('Loading donations view');
+                        break;
+                    case 'donors':
+                        console.log('Loading donor management');
+                        break;
+                    case 'volunteers':
+                        console.log('Loading volunteer management');
+                        break;
+                    case 'analytics':
+                        console.log('Loading analytics and reports');
+                        break;
+                    case 'settings':
+                        console.log('Loading system settings');
+                        break;
+                    default:
+                        console.log('Loading overview');
+                }
+            }
+
+            // ====== LOGOUT HANDLING ======
+            function handleLogout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    const result = auth.logoutUser();
+                    auth.showNotification(result.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = '../index.html';
+                    }, 1500);
+                }
+            }
+
+            // ====== MOBILE SIDEBAR TOGGLE ======
+            function toggleSidebar() {
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.toggle('active');
+            }
+
+            // ====== WINDOW CLICK TO CLOSE MOBILE SIDEBAR ======
+            window.addEventListener('click', (e) => {
+                const sidebar = document.getElementById('sidebar');
+                const mobileBtn = document.querySelector('.mobile-menu-btn');
+
+                if (window.innerWidth <= 768 &&
+                    !sidebar.contains(e.target) &&
+                    !mobileBtn.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+
+            // ====== RESPONSIVE HANDLING ======
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    document.getElementById('sidebar').classList.remove('active');
+                }
+            });
+
+            console.log('Dashboard loaded successfully');
+        </script>
+        <script src="../js/roleConfig.js"></script>
+        <script src="../js/navbarManager.js"></script>
+
+    </body>
+
+</html>
